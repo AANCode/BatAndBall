@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BatAndBall/Content/Content.csproj" />
+  <Project Path="BatAndBall/Platforms/DesktopVK/BatAndBall.DesktopVK.csproj" />
+</Solution>

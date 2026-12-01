@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "zL69+fr/NTk=",
+  "success": true,
+  "projectFilePath": "D:\\DEV\\CSharp\\BatAndBall\\BatAndBall\\Platforms\\DesktopVK\\BatAndBall.DesktopVK.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\iamdu\\.nuget\\packages\\monogame.framework.native\\3.8.6.1\\monogame.framework.native.3.8.6.1.nupkg.sha512",
+    "C:\\Users\\iamdu\\.nuget\\packages\\monogame.runtime.linux.vulkan\\3.8.6.1\\monogame.runtime.linux.vulkan.3.8.6.1.nupkg.sha512",
+    "C:\\Users\\iamdu\\.nuget\\packages\\monogame.runtime.mac.vulkan\\3.8.6.1\\monogame.runtime.mac.vulkan.3.8.6.1.nupkg.sha512",
+    "C:\\Users\\iamdu\\.nuget\\packages\\monogame.runtime.windows.vulkan\\3.8.6.1\\monogame.runtime.windows.vulkan.3.8.6.1.nupkg.sha512"
+  ],
+  "logs": []
+}
