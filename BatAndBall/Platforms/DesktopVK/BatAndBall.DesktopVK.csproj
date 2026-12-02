@@ -26,6 +26,12 @@
     </ItemGroup>
     <ItemGroup>
         <UpToDateCheckInput Include="..\..\Content\Assets\**\*"/>
+        <UpToDateCheckInput Update="..\..\Content\Assets\bat.png">
+          <Link>Assets\bat.png</Link>
+        </UpToDateCheckInput>
+        <UpToDateCheckInput Update="..\..\Content\Assets\ball.png">
+          <Link>Assets\ball.png</Link>
+        </UpToDateCheckInput>
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="MonoGame.Framework.Native" Version="3.8.6.1"/>

@@ -82,3 +82,4 @@ D:\DEV\CSharp\BatAndBall\BatAndBall\Content\obj\Debug\refint\Content.dll
 D:\DEV\CSharp\BatAndBall\BatAndBall\Content\obj\Debug\Content.pdb
 D:\DEV\CSharp\BatAndBall\BatAndBall\Content\obj\Debug\Content.genruntimeconfig.cache
 D:\DEV\CSharp\BatAndBall\BatAndBall\Content\obj\Debug\ref\Content.dll
+D:\DEV\CSharp\BatAndBall\BatAndBall\Content\obj\Debug\Content.sourcelink.json

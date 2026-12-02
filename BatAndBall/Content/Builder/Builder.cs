@@ -43,6 +43,12 @@ public class Builder : ContentBuilder
     public override IContentCollection GetContentCollection()
     {
         var content = new ContentCollection();
+        
+        content.Include("bat.png");
+        content.Include("ball.png");
+        content.Include("hit.wav");
+        content.Include("Fonts/Score.spritefont");
+
 
         // No content is imported by default.
         // Define your content collection rules here.
