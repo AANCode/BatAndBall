@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -6,6 +7,10 @@ namespace BatAndBall;
 
 public class Game1 : Microsoft.Xna.Framework.Game
 {
+
+    private const float BatSpeed = 400f;
+    private const float BallSpeed = 300f;
+    
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private Texture2D _batTexture;
@@ -13,6 +18,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     private Vector2 _leftBat;
     private Vector2 _rightBat;
+    private Vector2 _ballPosition;
+    private Vector2 _ballVelocity;
 
     public Game1()
     {
@@ -40,6 +47,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
         float batY = (screen.Height - _batTexture.Height) / 2f;
         _leftBat = new Vector2(20, batY);
         _rightBat = new Vector2(screen.Width - 20 - _batTexture.Width, batY);
+        
+        ResetBall(1);
 
     }
 
@@ -53,6 +62,45 @@ public class Game1 : Microsoft.Xna.Framework.Game
 #endif
 
         // TODO: Add your update logic here
+        KeyboardState keyboard = Keyboard.GetState();
+        float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        Rectangle screen = GraphicsDevice.Viewport.Bounds;
+        
+        _leftBat.Y += GetDirection(keyboard, Keys.W, Keys.S) * BatSpeed * elapsed;
+        _rightBat.Y += GetDirection(keyboard, Keys.Up, Keys.Down) * BatSpeed * elapsed;
+        _leftBat.Y = MathHelper.Clamp(_leftBat.Y, 0, screen.Height - _batTexture.Height);
+        _rightBat.Y = MathHelper.Clamp(_rightBat.Y, 0, screen.Height - _batTexture.Height);
+        
+        
+        _ballPosition += _ballVelocity * elapsed;
+
+        
+        if ((_ballPosition.Y < 0 && _ballVelocity.Y < 0) ||
+            (_ballPosition.Y > screen.Height - _ballTexture.Height && _ballVelocity.Y > 0))
+        {
+            _ballVelocity.Y = -_ballVelocity.Y;
+        }
+        
+        
+        // Bounce the ball off a bat.
+        if (_ballVelocity.X < 0 && GetBounds(_ballPosition, _ballTexture).Intersects(GetBounds(_leftBat, _batTexture)))
+        {
+            HitBall(_leftBat);
+        }
+        else if (_ballVelocity.X > 0 && GetBounds(_ballPosition, _ballTexture).Intersects(GetBounds(_rightBat, _batTexture)))
+        {
+            HitBall(_rightBat);
+        }
+
+        // Serve again when the ball goes off the left or right edge.
+        if (_ballPosition.X < -_ballTexture.Width)
+        {
+            ResetBall(-1);
+        }
+        else if (_ballPosition.X > screen.Width + _ballTexture.Width)
+        {
+            ResetBall(1);
+        }
 
         base.Update(gameTime);
     }
@@ -72,9 +120,50 @@ public class Game1 : Microsoft.Xna.Framework.Game
         
         _spriteBatch.Draw(_batTexture, _leftBat, Color.White);
         _spriteBatch.Draw(_batTexture, _rightBat, Color.White);
+        _spriteBatch.Draw(_ballTexture, _ballPosition, Color.White);
         
         _spriteBatch.End();
 
         base.Draw(gameTime);
+    }
+
+    private static float GetDirection(KeyboardState keyboard, Keys up, Keys down)
+    {
+        if (keyboard.IsKeyDown(up))
+        {
+            return -1;
+        }
+
+        if (keyboard.IsKeyDown(down))
+        {
+            return 1;
+        }
+
+        return 0;
+    }
+
+    public void ResetBall(int direction)
+    {
+        Rectangle screen = GraphicsDevice.Viewport.Bounds;
+        _ballPosition = new Vector2(screen.Width - _ballTexture.Width, screen.Height - _ballTexture.Height) / 2f;
+
+        float verticalSpeed = (Random.Shared.NextSingle() - 0.5f) * BallSpeed;
+        _ballVelocity = new Vector2(direction * BallSpeed, verticalSpeed);
+    }
+    
+    private static Rectangle GetBounds(Vector2 position, Texture2D texture)
+    {
+        return new Rectangle((int)position.X, (int)position.Y, texture.Width, texture.Height);
+    }
+    
+    private void HitBall(Vector2 bat)
+    {
+        // Send the ball back 5% faster.
+        _ballVelocity.X = -_ballVelocity.X * 1.05f;
+
+        // Change the angle. A hit near the end of the bat gives a steeper angle.
+        float ballCenter = _ballPosition.Y + _ballTexture.Height / 2f;
+        float batCenter = bat.Y + _batTexture.Height / 2f;
+        _ballVelocity.Y = (ballCenter - batCenter) * 6f;
     }
 }
