@@ -1,5 +1,6 @@
 using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -15,11 +16,15 @@ public class Game1 : Microsoft.Xna.Framework.Game
     private SpriteBatch _spriteBatch;
     private Texture2D _batTexture;
     private Texture2D _ballTexture;
+    private SpriteFont _scoreFont;
+    private SoundEffect _hitSound;
 
     private Vector2 _leftBat;
     private Vector2 _rightBat;
     private Vector2 _ballPosition;
     private Vector2 _ballVelocity;
+    private int _leftScore;
+    private int _rightScore;
 
     public Game1()
     {
@@ -42,6 +47,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
         // TODO: use this.Content to load your game content here
         _batTexture = Content.Load<Texture2D>("bat");
         _ballTexture = Content.Load<Texture2D>("ball");
+        _scoreFont = Content.Load<SpriteFont>("Fonts/Score");
+        _hitSound = Content.Load<SoundEffect>("hit");
         
         Rectangle screen = GraphicsDevice.Viewport.Bounds;
         float batY = (screen.Height - _batTexture.Height) / 2f;
@@ -91,6 +98,19 @@ public class Game1 : Microsoft.Xna.Framework.Game
         {
             HitBall(_rightBat);
         }
+        
+        
+        if (_ballPosition.X < -_ballTexture.Width)
+        {
+            _rightScore++; // Player 2 gets a point.
+            ResetBall(-1);
+        } 
+        else if (_ballPosition.X > screen.Width + _ballTexture.Width)
+        {
+            _leftScore++; // Player 1 gets a point.
+            ResetBall(1);
+        }
+        
 
         // Serve again when the ball goes off the left or right edge.
         if (_ballPosition.X < -_ballTexture.Width)
@@ -101,6 +121,14 @@ public class Game1 : Microsoft.Xna.Framework.Game
         {
             ResetBall(1);
         }
+
+        if ((_ballPosition.Y < 0 && _ballVelocity.Y < 0) ||
+            (_ballPosition.Y > screen.Height - _ballTexture.Height && _ballVelocity.Y > 0))
+        {
+            _ballVelocity.Y = -_ballVelocity.Y;
+            _hitSound.Play(0.5f, -0.5f, 0f); // Half volume, lower pitch.
+        }
+        
 
         base.Update(gameTime);
     }
@@ -121,6 +149,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
         _spriteBatch.Draw(_batTexture, _leftBat, Color.White);
         _spriteBatch.Draw(_batTexture, _rightBat, Color.White);
         _spriteBatch.Draw(_ballTexture, _ballPosition, Color.White);
+        
+        string score = $"{_leftScore}    {_rightScore}";
+        Vector2 scoreSize = _scoreFont.MeasureString(score);
+        Vector2 scorePosition = new Vector2((GraphicsDevice.Viewport.Width - scoreSize.X) / 2, 20);
+        _spriteBatch.DrawString(_scoreFont, score, scorePosition, Color.White);
         
         _spriteBatch.End();
 
@@ -149,6 +182,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         float verticalSpeed = (Random.Shared.NextSingle() - 0.5f) * BallSpeed;
         _ballVelocity = new Vector2(direction * BallSpeed, verticalSpeed);
+        
+        _hitSound.Play(1f, -1f, 0f);
     }
     
     private static Rectangle GetBounds(Vector2 position, Texture2D texture)
@@ -165,5 +200,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
         float ballCenter = _ballPosition.Y + _ballTexture.Height / 2f;
         float batCenter = bat.Y + _batTexture.Height / 2f;
         _ballVelocity.Y = (ballCenter - batCenter) * 6f;
+
+        _hitSound.Play();
     }
 }
