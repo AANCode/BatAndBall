@@ -14,13 +14,13 @@ MonoGame er et åpent rammeverk i C# for å lage 2D- og 3D-spill på flere platt
 
 - Hvordan Game1-klassen er bygget opp og spill-løkken fungerer:
 
-- Initialize() – oppstart og innstillinger
+- `Initialize()` – oppstart og innstillinger
 
-- LoadContent() – lasting av bilder, lyd og annet innhold
+- `LoadContent()` – lasting av bilder, lyd og annet innhold
 
-- Update() – spill-logikk og input
+- `Update()` – spill-logikk og input
 
-- Draw() – tegning til skjermen
+- `Draw()` – tegning til skjermen
 
 - Hvordan man tegner grafikk med SpriteBatch
 
