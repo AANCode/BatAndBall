@@ -28,9 +28,7 @@ MonoGame er et åpent rammeverk i C# for å lage 2D- og 3D-spill på flere platt
 
 # Teknologier
 C#
-
 .NET
-
 MonoGame
 
 # Klone Projsektet
