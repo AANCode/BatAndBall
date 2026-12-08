@@ -43,13 +43,12 @@ dotnet new install MonoGame.Templates.CSharp
 
 
 # Kjør prosjektet
-bash
 
-git clone https://github.com/AANCode/BatAndBall.git
+`git clone https://github.com/AANCode/BatAndBall.git`
 
-cd BatAndBal
+`cd BatAndBal`
 
-dotnet run
+`dotnet run`
 
 # Kilder
 [MonoGame – Getting Started](https://docs.monogame.net/articles/tutorials/getting_started/index.html)
