@@ -6,8 +6,7 @@ Et læringsprosjekt der jeg har fulgt den offisielle Getting Started-veiledninge
 
 MonoGame er et åpent rammeverk i C# for å lage 2D- og 3D-spill på flere plattformer. I dette prosjektet har jeg gått gjennom veiledningen steg for steg for å lære det grunnleggende.
 
-#Hva jeg har lært
-
+# Hva jeg har lært
 
 - Hvordan man setter opp utviklingsmiljøet for MonoGame (.NET SDK og MonoGame-maler)
 
@@ -28,7 +27,9 @@ MonoGame er et åpent rammeverk i C# for å lage 2D- og 3D-spill på flere platt
 
 # Teknologier
 C#
+
 .NET
+
 MonoGame
 
 # Klone Projsektet
